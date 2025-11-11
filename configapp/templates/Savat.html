@@ -1,0 +1,19 @@
+<h2>Mening savatim</h2>
+<div class="row">
+    {% for item in cart_items %}
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                {% if item.product.picture %}
+                    <img src="{{ item.product.picture.url }}" class="card-img-top" alt="{{ item.product.product_name }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.product.product_name }}</h5>
+                    <p class="card-text">{{ item.product.unit_price }} so'm</p>
+                    <a href="{% url 'savat_delete' item.id %}" class="btn btn-danger btn-sm">🗑️ O'chirish</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>Savat bo'sh.</p>
+    {% endfor %}
+</div>

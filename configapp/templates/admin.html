@@ -1,0 +1,131 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-4">
+  <h1 class="text-center mb-4">Admin Panel</h1>
+
+  <!-- CATEGORY SECTION -->
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Kategoriyalar</h4>
+      <a href="{% url 'category_add' %}" class="btn btn-success btn-sm">+ Kategoriya qo‘shish</a>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped table-bordered align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nomi</th>
+            <th>Tavsif</th>
+            <th>Amal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in categoryies %}
+            <tr>
+              <td>{{ c.category_id }}</td>
+              <td>{{ c.category_name }}</td>
+              <td>{{ c.desciption }}</td>
+              <td>
+                <a href="{% url 'category_delete' c.category_id %}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Haqiqatan ham bu kategoriyani o‘chirmoqchimisiz?')">🗑️ O‘chirish</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="4" class="text-center text-muted">Hech qanday kategoriya yo‘q</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PRODUCT SECTION -->
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Mahsulotlar</h4>
+      <a href="{% url 'product_add' %}" class="btn btn-success btn-sm">+ Mahsulot qo‘shish</a>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped table-bordered align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nomi</th>
+            <th>Kategoriya</th>
+            <th>Narxi</th>
+            <th>Amal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in products %}
+            <tr>
+              <td>{{ p.product_id }}</td>
+              <td>{{ p.product_name }}</td>
+              <td>{{ p.category.category_name }}</td>
+              <td>{{ p.unit_price }}</td>
+              <td>
+                <a href="{% url 'product_delete' p.product_id %}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Bu mahsulotni o‘chirishni tasdiqlaysizmi?')">🗑️ O‘chirish</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="5" class="text-center text-muted">Hech qanday mahsulot yo‘q</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- USER SECTION -->
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">Foydalanuvchilar</h4>
+      <a href="{% url 'user_add' %}" class="btn btn-success btn-sm">+ Foydalanuvchi qo‘shish</a>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped table-bordered align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Sana</th>
+            <th>Amal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+            <tr>
+              <td>{{ u.id }}</td>
+              <td>{{ u.username }}</td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.date_joined|date:"Y-m-d" }}</td>
+              <td>
+                <a href="{% url 'user_delete' u.id %}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Bu foydalanuvchini o‘chirishni xohlaysizmi?')">🗑️ O‘chirish</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="5" class="text-center text-muted">Hech qanday foydalanuvchi yo‘q</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
