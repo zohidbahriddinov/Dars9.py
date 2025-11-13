@@ -1,19 +1,69 @@
-<h2>Mening savatim</h2>
-<div class="row">
-    {% for item in cart_items %}
-        <div class="col-md-3 mb-3">
-            <div class="card">
-                {% if item.product.picture %}
-                    <img src="{{ item.product.picture.url }}" class="card-img-top" alt="{{ item.product.product_name }}">
-                {% endif %}
-                <div class="card-body">
-                    <h5 class="card-title">{{ item.product.product_name }}</h5>
-                    <p class="card-text">{{ item.product.unit_price }} so'm</p>
-                    <a href="{% url 'savat_delete' item.id %}" class="btn btn-danger btn-sm">🗑️ O'chirish</a>
-                </div>
-            </div>
-        </div>
-    {% empty %}
-        <p>Savat bo'sh.</p>
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Mening Savatim</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<!-- 🔹 Navigatsiya paneli (Logout o‘ng burchakda) -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">🛍️ Savat</a>
+    <div class="d-flex ms-auto">
+        <span class="text-white me-3">👋 {{ user.username }}</span>
+        <a href="{% url 'product' %}" class="btn btn-outline-light btn-sm">Chiqish</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-4">
+
+  <h2 class="text-center mb-4">🛒 Mening savatim</h2>
+
+  <!-- 🔹 Xabarlar -->
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Yopish"></button>
+      </div>
     {% endfor %}
+  {% endif %}
+
+  <!-- 🔹 Savatdagi mahsulotlar -->
+  <div class="row">
+    {% for item in cart_items %}
+      <div class="col-md-3 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ item.product.product_name }}</h5>
+            <p class="card-text mb-1">Narx: <strong>{{ item.product.unit_price }}</strong> so'm</p>
+            <p class="card-text mb-1">Soni: <strong>{{ item.count }}</strong></p>
+            <p class="card-text text-success">Jami: <strong>{{ item.summa }}</strong> so'm</p>
+
+            <!-- Plus va Minus tugmalari -->
+            <div class="d-flex justify-content-center align-items-center mb-2">
+              <a href="{% url 'Savat_minus' item.product.product_id %}" class="btn btn-outline-danger btn-sm me-2">➖</a>
+              <span class="fw-bold">{{ item.count }}</span>
+              <a href="{% url 'Savat_plus' item.product.product_id %}" class="btn btn-outline-success btn-sm ms-2">➕</a>
+            </div>
+
+            <!-- O'chirish tugmasi -->
+            <a href="{% url 'savat_delete' item.id %}" class="btn btn-danger btn-sm">
+              🗑️ O‘chirish
+            </a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-center text-muted">Savat hozircha bo‘sh 😔</p>
+    {% endfor %}
+  </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

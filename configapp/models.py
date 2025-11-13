@@ -41,8 +41,13 @@ class Savat(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='savatcha')
     product = models.ForeignKey('Product', on_delete=models.CASCADE, related_name='savatcha')
     is_purchased = models.BooleanField(default=False)
-
     created_at = models.DateTimeField(auto_now_add=True)
+    count = models.PositiveIntegerField(default=1)
+    summa = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+
+    def save(self, *args, **kwargs):
+        self.summa = self.product.unit_price * self.count
+        super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.user.username} - {self.product} ({'Sotib olindi' if self.is_purchased else 'Savatchada'})"
+        return f"{self.product.product_name} ({self.count} dona)"

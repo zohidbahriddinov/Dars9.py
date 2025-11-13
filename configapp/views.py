@@ -17,6 +17,7 @@ def user_login(request):
                 return redirect('product')
         else:
             messages.error(request, 'Login yoki parol noto‘g‘ri!')
+            return redirect('login')  
     else:
         form = UserLoginForm()
     return render(request, 'login.html', {'form': form})
@@ -34,22 +35,60 @@ def Savat_products(request):
 
     return render(request, 'Savat.html', {'cart_items': cart_items})
 
-def Savatga_add(request , product_id):
+def Savatga_add(request, product_id):
     user = request.user
-    product = get_object_or_404(Product , product_id=product_id)
+    product = get_object_or_404(Product, product_id=product_id)
 
-    cart_item , created = Savat.objects.get_or_create(
-        user = user,
-        product = product,
-        defaults={'is_purchased' : False} 
+    cart_item, created = Savat.objects.get_or_create(
+        user=user,
+        product=product,
+        defaults={'count': 1, 'is_purchased': False}
     )
-    messages.success(request, 'Savatga qo‘shildi!')
+
+    if not created:
+        cart_item.count += 1
+
+    cart_item.summa = cart_item.product.unit_price * cart_item.count
+    cart_item.save()
+
+    messages.success(request, f"{product.product_name} savatga qo‘shildi!")
     return redirect('product')
 
+def Savat_plus(request, product_id):
+    user = request.user
+    product = get_object_or_404(Product, product_id=product_id)
+    cart_item = get_object_or_404(Savat, user=user, product=product)
 
-def savat_delete(request ,  id):
-    s = Savat.objects.get(id = id)
-    s.delete()
+    cart_item.count += 1
+    cart_item.summa = cart_item.product.unit_price * cart_item.count
+    cart_item.save()
+
+    messages.success(request, "Mahsulot soni 1 taga oshirildi ✅")
+    return redirect('Savat_products')
+
+
+def Savat_minus(request, product_id):
+    user = request.user
+    product = get_object_or_404(Product, product_id=product_id)
+    cart_item = get_object_or_404(Savat, user=user, product=product)
+
+    if cart_item.count > 1:
+        cart_item.count -= 1
+        cart_item.summa = cart_item.product.unit_price * cart_item.count
+        cart_item.save()
+        messages.success(request, "Mahsulot soni 1 taga kamaytirildi ❗")
+    else:
+        cart_item.delete()
+        messages.success(request, "Mahsulot savatdan o‘chirildi 🗑️")
+
+    return redirect('Savat_products')
+
+
+def savat_delete(request, id):
+    item = get_object_or_404(Savat, id=id, user=request.user)
+    product_name = item.product.product_name
+    item.delete()
+    messages.success(request, f"{product_name} savatdan o‘chirildi 🗑️")
     return redirect('Savat_products')
 
 def admin1(request):
